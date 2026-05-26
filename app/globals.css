@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --obsidian: #080808;
+  --electric: #00e5ff;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body), sans-serif;
+  background: var(--obsidian);
+  color: var(--white);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.12), transparent 36%),
+    radial-gradient(circle at 80% 30%, rgba(0, 229, 255, 0.08), transparent 34%),
+    radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.05), transparent 42%),
+    #080808;
+  filter: saturate(1.1);
+  animation: meshMove 16s ease-in-out infinite alternate;
+}
+
+@keyframes meshMove {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.05) translate3d(0, -20px, 0);
+  }
+}
+
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  z-index: 1;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(255, 255, 255, 0.05) 0.6px, transparent 0.6px);
+  background-size: 3px 3px, 5px 5px;
+  background-position: 0 0, 1px 1px;
+  mix-blend-mode: soft-light;
+}
+
+.particles-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.35;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.8) 1px, transparent 1.2px),
+    radial-gradient(circle, rgba(0, 229, 255, 0.8) 1px, transparent 1.2px);
+  background-size: 42px 42px, 72px 72px;
+  background-position: 0 0, 24px 24px;
+}
+
+.glass-card {
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+}
+
+.diagonal-divider {
+  height: 90px;
+  margin-top: -1px;
+  background: linear-gradient(120deg, rgba(0, 229, 255, 0.22), rgba(8, 8, 8, 0.1));
+  clip-path: polygon(0 0, 100% 28%, 100% 100%, 0 72%);
+}
+
+.button-glow {
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.button-glow:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 40px rgba(0, 229, 255, 0.65);
+}
+
+.plan-border-animated {
+  position: relative;
+}
+
+.plan-border-animated::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(from 90deg, transparent, rgba(0, 229, 255, 0.95), transparent);
+  animation: spin 4s linear infinite;
+  z-index: -1;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.floating-browser {
+  animation: floating 5.5s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.section-container {
+  @apply mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-16;
+}
+
+.section-title {
+  @apply font-display text-5xl uppercase tracking-wide text-white sm:text-6xl lg:text-7xl;
+}
+
+.section-subtitle {
+  @apply mt-4 max-w-3xl text-base text-white/75 sm:text-lg;
+}
